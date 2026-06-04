@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>365일 돌아가는 AI 브랜디드 콘텐츠 디자인 공장 | 패스트캠퍼스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E5522A;
+    --orange-light: #FF6B3D;
+    --dark: #0A0A0A;
+    --dark-2: #111111;
+    --dark-3: #1A1A1A;
+    --dark-4: #222222;
+    --cream: #F5F0E8;
+    --cream-dim: #E8E0D0;
+    --white: #FFFFFF;
+    --gray: #888888;
+    --gray-light: #CCCCCC;
+    --max: 1440px;
+    --inner: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 18px;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--orange-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+    background: #0A0A0A;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 30%, rgba(120,60,200,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 85% 70%, rgba(229,82,42,0.4) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(229,82,42,0.15) 0%, transparent 50%);
+  }
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-tag {
+    position: relative;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    border: 1px solid var(--orange);
+    padding: 5px 14px;
+    margin-bottom: 28px;
+    border-radius: 2px;
+    width: fit-content;
+  }
+  .hero h1 {
+    position: relative;
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(52px, 7vw, 100px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    color: var(--orange);
+    font-style: normal;
+  }
+  .hero-sub {
+    position: relative;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.65);
+    margin-bottom: 48px;
+    max-width: 640px;
+  }
+  .hero-stats {
+    position: relative;
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+  .stat-num span { color: var(--orange); }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 32px; position: relative; }
+  .hero-meta {
+    position: relative;
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 0.03em;
+  }
+  .hero-scroll {
+    position: absolute;
+    right: 60px;
+    bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gray), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ── 띠배너 ── */
+  .banner {
+    background: var(--orange);
+    padding: 28px 60px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .banner-dark {
+    background: var(--dark-4);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .banner-cream {
+    background: var(--cream);
+  }
+  .banner p {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(20px, 2.5vw, 32px);
+    letter-spacing: -0.02em;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .banner-dark p { color: var(--cream); }
+  .banner-cream p { color: var(--dark); }
+  .banner-marquee {
+    display: flex;
+    gap: 80px;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+    width: max-content;
+  }
+  .banner-marquee-wrap { overflow: hidden; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .banner-marquee p {
+    display: inline;
+    font-size: 22px;
+  }
+  .banner-sep { color: rgba(255,255,255,0.4); margin: 0 20px; }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 100px 60px;
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .section-full {
+    max-width: none;
+    padding: 0;
+  }
+  .section-inner {
+    max-width: var(--inner);
+    margin: 0 auto;
+    padding: 100px 60px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+  .section-tag::before {
+    content: '──';
+    margin-right: 8px;
+    opacity: 0.5;
+  }
+  h2 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  h2 em { color: var(--orange); font-style: normal; }
+  .section-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .pain-card {
+    background: var(--dark-2);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .pain-card:hover { background: var(--dark-3); }
+  .pain-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    color: rgba(229,82,42,0.12);
+    position: absolute;
+    top: 20px; right: 24px;
+    letter-spacing: 0.02em;
+  }
+  .pain-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(229,82,42,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 28px;
+    color: var(--orange);
+  }
+  .pain-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+  .pain-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+  }
+
+  /* ── 6 OS 도식화 ── */
+  .os-section { background: var(--dark-2); }
+  .os-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 60px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+  .os-card {
+    flex: 1;
+    min-width: 160px;
+    background: var(--dark-3);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 24px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .os-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+    z-index: 2;
+  }
+  .os-card::after {
+    content: '→';
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--orange);
+    font-size: 18px;
+    z-index: 3;
+  }
+  .os-card:last-child::after { display: none; }
+  .os-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+  .os-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+  .os-name-en {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .os-outputs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .os-output-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(245,240,232,0.5);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 3px 8px;
+    border-radius: 2px;
+    width: fit-content;
+  }
+  .os-card.highlight {
+    border-color: var(--orange);
+    background: rgba(229,82,42,0.08);
+  }
+  .os-card.highlight .os-name { color: var(--orange); }
+  .os-card.highlight .os-output-tag {
+    background: rgba(229,82,42,0.1);
+    border-color: rgba(229,82,42,0.3);
+    color: rgba(229,82,42,0.8);
+  }
+  .os-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--orange);
+    margin-top: 16px;
+    display: block;
+    letter-spacing: 0.05em;
+  }
+  .os-count-label {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SKILLS SECTION ── */
+  .skills-concept {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 80px;
+    align-items: center;
+  }
+  .concept-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .concept-level {
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+  }
+  .concept-level:last-child { border-bottom: none; }
+  .concept-level:hover { background: rgba(255,255,255,0.03); }
+  .concept-level-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(229,82,42,0.1);
+    border: 1px solid rgba(229,82,42,0.3);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .concept-level-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .concept-level-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  .concept-level.active-level {
+    background: rgba(229,82,42,0.06);
+    border-left: 3px solid var(--orange);
+  }
+  .skills-compare {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+  }
+  .compare-col {
+    background: var(--dark-2);
+    padding: 36px 28px;
+  }
+  .compare-col.col-highlight {
+    background: rgba(229,82,42,0.06);
+    border: 1px solid rgba(229,82,42,0.2);
+  }
+  .compare-header {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .compare-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .compare-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .compare-subtitle {
+    font-size: 12px;
+    color: var(--gray);
+  }
+  .compare-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .compare-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.5;
+  }
+  .compare-item::before {
+    content: '·';
+    color: var(--orange);
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  /* ── CONTENT TYPES ── */
+  .content-types-bg { background: var(--dark-3); }
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+    margin-bottom: 60px;
+  }
+  .content-type-card {
+    background: var(--dark-2);
+    padding: 32px 24px;
+    position: relative;
+    transition: background 0.25s;
+  }
+  .content-type-card:hover { background: var(--dark-3); }
+  .content-type-card.video-card {
+    grid-column: span 2;
+    background: rgba(229,82,42,0.07);
+    border: 1px solid rgba(229,82,42,0.2);
+  }
+  .content-type-card.video-card:hover { background: rgba(229,82,42,0.12); }
+  .type-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .type-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .type-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .type-clips {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--orange);
+    letter-spacing: 0.05em;
+  }
+  .type-clips-label {
+    font-size: 11px;
+    color: var(--gray);
+  }
+  .video-card .type-name { font-size: 28px; }
+  .video-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    letter-spacing: 0.08em;
+  }
+  .counter-section {
+    text-align: center;
+    padding: 60px 0;
+  }
+  .counter-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    line-height: 1;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+  .counter-num span { color: var(--orange); }
+  .counter-label {
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    margin-top: 8px;
+  }
+
+  /* ── INDUSTRY ── */
+  .industry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .industry-card {
+    background: var(--dark-2);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .industry-card:hover { border-color: rgba(229,82,42,0.4); }
+  .industry-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .industry-card:hover::before { transform: scaleX(1); }
+  .industry-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .industry-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: var(--cream);
+  }
+  .industry-en {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .industry-points {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .industry-point {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .industry-point::before {
+    content: '▸';
+    color: var(--orange);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  /* ── INSTRUCTOR ── */
+  .instructor-bg { background: var(--dark-2); }
+  .instructor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .instructor-profile {
+    position: sticky;
+    top: 120px;
+  }
+  .instructor-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(120,60,200,0.3), rgba(229,82,42,0.4));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .instructor-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 50%);
+  }
+  .instructor-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .instructor-role {
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  .instructor-career {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .career-item {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .career-item::before {
+    content: '·';
+    color: var(--orange);
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .strategy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .strategy-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    padding: 28px;
+    background: var(--dark-3);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.3s;
+  }
+  .strategy-item:hover { border-color: rgba(229,82,42,0.3); }
+  .strategy-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--orange);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .strategy-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    color: var(--cream);
+  }
+  .strategy-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+  }
+  .strategy-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--orange);
+    background: rgba(229,82,42,0.1);
+    border: 1px solid rgba(229,82,42,0.3);
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-top: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── BONUS ── */
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+    margin-top: 60px;
+  }
+  .bonus-card {
+    background: var(--dark-2);
+    padding: 36px 28px;
+    transition: background 0.25s;
+  }
+  .bonus-card:hover { background: var(--dark-3); }
+  .bonus-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .bonus-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+  .bonus-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bonus-item-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(245,240,232,0.5);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 3px 8px;
+    border-radius: 2px;
+    width: fit-content;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--orange);
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'AI';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 400px;
+    line-height: 1;
+    color: rgba(255,255,255,0.07);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    color: #fff;
+    font-size: clamp(40px, 5vw, 72px);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .cta-section h2 em { color: rgba(255,255,255,0.7); }
+  .cta-desc {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    color: var(--orange);
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    padding: 20px 48px;
+    border-radius: 2px;
+    text-decoration: none;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .cta-meta {
+    margin-top: 24px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .footer-logo {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.3);
+  }
+  .footer-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── FADE IN ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav, section, .section-inner { padding-left: 32px; padding-right: 32px; }
+    .hero { padding: 100px 32px 60px; }
+    .os-flow { gap: 0; }
+    .skills-concept, .instructor-layout { grid-template-columns: 1fr; gap: 40px; }
+    .content-grid { grid-template-columns: repeat(2, 1fr); }
+    .content-type-card.video-card { grid-column: span 2; }
+    .bonus-grid { grid-template-columns: repeat(2, 1fr); }
+    .pain-grid, .industry-grid { grid-template-columns: 1fr; }
+    .skills-compare { grid-template-columns: 1fr; }
+    .instructor-profile { position: static; }
+  }
+  @media (max-width: 640px) {
+    h2 { font-size: 32px; }
+    .hero h1 { font-size: 42px; }
+    .hero-stats { gap: 28px; }
+    .content-grid { grid-template-columns: 1fr; }
+    .content-type-card.video-card { grid-column: span 1; }
+    .bonus-grid { grid-template-columns: 1fr; }
+    .counter-num { font-size: 80px; }
+    .banner p { font-size: 18px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">FastCampus × AI Brand Factory</div>
+  <a href="#cta" class="nav-cta">수강 신청하기 →</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero" style="max-width:none; padding-top:120px">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-tag">패스트캠퍼스 × AI Native</div>
+  <h1>AI 하나로<br>브랜드 <em>전체</em>를<br>만든다</h1>
+  <p class="hero-sub">
+    디자이너·마케터·영상편집자를 1인이 대신하는<br>
+    365일 돌아가는 AI 브랜디드 콘텐츠 공장을 구축합니다
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">15<span>H+</span></div>
+      <div class="stat-label">총 강의 시간</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">450<span>종</span></div>
+      <div class="stat-label">콘텐츠 유형</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">자동화 OS 시스템</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">산업별 전략</div>
+    </div>
+  </div>
+
+  <div class="hero-divider"></div>
+  <p class="hero-meta">Brand OS · Image OS · Carousel OS · Video OS · Web OS · Content OS</p>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     띠배너 1 — PAIN HOOK
+══════════════════════════════════════════════ -->
+<div class="banner">
+  <p>디자이너·마케터·영상편집자를 1인이 모두 해야 한다면?</p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAIN POINTS
+══════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Problem</div>
+  <h2>혼자 하는 브랜딩,<br>왜 이렇게 <em>힘든가요</em></h2>
+  <p class="section-desc">
+    AI 툴은 많아졌는데, 결과물은 여전히 AI스럽고<br>
+    시간은 줄지 않고, 재사용도 안 됩니다.
+  </p>
+
+  <div class="pain-grid">
+    <div class="pain-card fade-up">
+      <div class="pain-num">01</div>
+      <div class="pain-icon">⏱</div>
+      <div class="pain-title">매번 새로 만드는 시간 낭비</div>
+      <div class="pain-body">
+        이미지 하나, 영상 하나, 카드뉴스 하나.<br>
+        매 캠페인마다 처음부터 다시 만드는<br>
+        반복 작업에 하루를 소진합니다.
+      </div>
+    </div>
+    <div class="pain-card fade-up">
+      <div class="pain-num">02</div>
+      <div class="pain-icon">🔄</div>
+      <div class="pain-title">AI 결과물이 "AI스러워" 보임</div>
+      <div class="pain-body">
+        ChatGPT, Midjourney를 써도<br>
+        브랜드답지 않은 결과물.<br>
+        퀄리티를 높이는 방법을 모릅니다.
+      </div>
+    </div>
+    <div class="pain-card fade-up">
+      <div class="pain-num">03</div>
+      <div class="pain-icon">🧩</div>
+      <div class="pain-title">툴은 알아도 시스템이 없음</div>
+      <div class="pain-body">
+        Canva, CapCut, Claude를 각각 배워도<br>
+        연결이 안 됩니다. 자동화 공장이 아니라<br>
+        수작업 현장만 반복됩니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     띠배너 2 — PROMISE
+══════════════════════════════════════════════ -->
+<div class="banner banner-dark">
+  <p>이제는 1인이 30명 팀의 결과물을 냅니다 — <em style="color:var(--orange);font-style:normal">AI 자동화 시스템</em>으로</p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     6 OS OVERVIEW — 도식화
+══════════════════════════════════════════════ -->
+<section class="os-section section-full">
+  <div class="section-inner">
+    <div class="section-tag">System Overview</div>
+    <h2>6개의 OS가<br><em>공장처럼</em> 돌아갑니다</h2>
+    <p class="section-desc">
+      브랜드 정체성을 정의하고, 콘텐츠를 생산하고,<br>
+      영상까지 자동으로. 한 번 구축하면 365일 재사용됩니다.
+    </p>
+
+    <div class="os-flow">
+      <div class="os-card fade-up">
+        <div class="os-num">OS 01</div>
+        <div class="os-name">브랜드 OS</div>
+        <span class="os-name-en">Brand OS</span>
+        <div class="os-outputs">
+          <span class="os-output-tag">브랜드 무드보드</span>
+          <span class="os-output-tag">컬러 시스템</span>
+          <span class="os-output-tag">톤앤매너 가이드</span>
+        </div>
+        <span class="os-count">1종</span>
+        <span class="os-count-label">기반 시스템</span>
+      </div>
+      <div class="os-card fade-up">
+        <div class="os-num">OS 02</div>
+        <div class="os-name">이미지 OS</div>
+        <span class="os-name-en">Image OS</span>
+        <div class="os-outputs">
+          <span class="os-output-tag">AI 이미지 생성</span>
+          <span class="os-output-tag">브랜드 적용</span>
+          <span class="os-output-tag">배치 자동화</span>
+        </div>
+        <span class="os-count">50+</span>
+        <span class="os-count-label">이미지 유형</span>
+      </div>
+      <div class="os-card fade-up">
+        <div class="os-num">OS 03</div>
+        <div class="os-name">카드뉴스 OS</div>
+        <span class="os-name-en">Carousel OS</span>
+        <div class="os-outputs">
+          <span class="os-output-tag">SNS 카드뉴스</span>
+          <span class="os-output-tag">인스타 캐러셀</span>
+          <span class="os-output-tag">템플릿 자동화</span>
+        </div>
+        <span class="os-count">80+</span>
+        <span class="os-count-label">카드뉴스 유형</span>
+      </div>
+      <div class="os-card highlight fade-up">
+        <div class="os-num">OS 04 ★</div>
+        <div class="os-name">영상 OS</div>
+        <span class="os-name-en">Video OS</span>
+        <div class="os-outputs">
+          <span class="os-output-tag">숏폼 자동 편집</span>
+          <span class="os-output-tag">AI 보이스오버</span>
+          <span class="os-output-tag">자막·BGM 자동화</span>
+        </div>
+        <span class="os-count">200+</span>
+        <span class="os-count-label">영상 유형 (핵심)</span>
+      </div>
+      <div class="os-card fade-up">
+        <div class="os-num">OS 05</div>
+        <div class="os-name">웹 OS</div>
+        <span class="os-name-en">Web OS</span>
+        <div class="os-outputs">
+          <span class="os-output-tag">랜딩 페이지</span>
+          <span class="os-output-tag">포트폴리오</span>
+          <span class="os-output-tag">콘텐츠 허브</span>
+        </div>
+        <span class="os-count">60+</span>
+        <span class="os-count-label">웹 유형</span>
+      </div>
+      <div class="os-card fade-up">
+        <div class="os-num">OS 06</div>
+        <div class="os-name">콘텐츠 OS</div>
+        <span class="os-name-en">Content OS</span>
+        <div class="os-outputs">
+          <span class="os-output-tag">글·카피라이팅</span>
+          <span class="os-output-tag">뉴스레터</span>
+          <span class="os-output-tag">콘텐츠 배포</span>
+        </div>
+        <span class="os-count">60+</span>
+        <span class="os-count-label">콘텐츠 유형</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     띠배너 3
+══════════════════════════════════════════════ -->
+<div class="banner">
+  <p>한 번 만든 시스템은 영구적으로 재사용됩니다</p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     자동화 시스템 — 스킬 개념 설명
+══════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Automation System</div>
+  <h2>이 강의의 핵심:<br><em>스킬·프로젝트·에이전트</em></h2>
+  <p class="section-desc">
+    Claude Code에서 처음 보는 개념이라도 걱정 없습니다.<br>
+    브랜디드 콘텐츠를 만들기 위한 3단계 자동화 구조를 처음부터 설명합니다.
+  </p>
+
+  <div class="skills-concept">
+    <div>
+      <p style="font-size:17px; font-weight:300; color:rgba(245,240,232,0.7); line-height:1.8; margin-bottom:24px;">
+        이 강의는 단순히 AI 툴을 배우는 게 아닙니다.<br>
+        AI에게 <strong style="color:var(--cream)">나만의 브랜드 규칙</strong>을 기억시키고,<br>
+        <strong style="color:var(--cream)">반복 작업을 자동화</strong>하고,<br>
+        <strong style="color:var(--cream)">공장처럼 돌아가는 시스템</strong>을 만드는 것입니다.
+      </p>
+      <p style="font-size:14px; color:var(--gray); line-height:1.8;">
+        Claude Code를 처음 쓰는 분도, 개발 지식이 없는 분도<br>
+        이 3개의 개념만 이해하면 됩니다.
+      </p>
+    </div>
+
+    <div class="concept-diagram">
+      <div class="concept-level active-level">
+        <div class="concept-level-icon">🎯</div>
+        <div>
+          <div class="concept-level-name">스킬 (Skill)</div>
+          <div class="concept-level-desc">
+            AI에게 가르치는 <strong>브랜드 규칙</strong>.<br>
+            예: "우리 브랜드는 이런 톤, 이런 색, 이런 스타일"
+          </div>
+        </div>
+      </div>
+      <div class="concept-level">
+        <div class="concept-level-icon">📁</div>
+        <div>
+          <div class="concept-level-name">프로젝트 (Project)</div>
+          <div class="concept-level-desc">
+            스킬을 묶어서 <strong>특정 목적</strong>에 맞게 운영.<br>
+            예: "인스타그램 캠페인 프로젝트"
+          </div>
+        </div>
+      </div>
+      <div class="concept-level">
+        <div class="concept-level-icon">🤖</div>
+        <div>
+          <div class="concept-level-name">에이전트 (Agent)</div>
+          <div class="concept-level-desc">
+            사람처럼 <strong>스스로 판단하고 실행</strong>하는 AI.<br>
+            예: "매주 월요일 자동으로 콘텐츠 생성"
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-compare">
+    <div class="compare-col col-highlight">
+      <div class="compare-header">
+        <span class="compare-badge">Level 1</span>
+        <div class="compare-title">스킬</div>
+        <div class="compare-subtitle">브랜드를 AI에게 학습시키는 단위</div>
+      </div>
+      <div class="compare-items">
+        <div class="compare-item">브랜드 무드보드·컬러를 저장</div>
+        <div class="compare-item">톤앤매너·문체 규칙 정의</div>
+        <div class="compare-item">콘텐츠 유형별 생성 규칙</div>
+        <div class="compare-item">한 번 만들면 계속 재사용</div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-header">
+        <span class="compare-badge">Level 2</span>
+        <div class="compare-title">프로젝트</div>
+        <div class="compare-subtitle">캠페인·채널별로 스킬을 조합</div>
+      </div>
+      <div class="compare-items">
+        <div class="compare-item">여러 스킬을 묶어 운영</div>
+        <div class="compare-item">캠페인 단위로 관리</div>
+        <div class="compare-item">채널별 최적화 설정</div>
+        <div class="compare-item">팀 협업 시 공유 가능</div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-header">
+        <span class="compare-badge">Level 3</span>
+        <div class="compare-title">에이전트</div>
+        <div class="compare-subtitle">자율적으로 실행하는 자동화</div>
+      </div>
+      <div class="compare-items">
+        <div class="compare-item">스케줄 기반 자동 생성</div>
+        <div class="compare-item">조건 판단 후 실행</div>
+        <div class="compare-item">다중 채널 동시 배포</div>
+        <div class="compare-item">365일 무인 운영 가능</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     브랜디드 콘텐츠 유형별 + 450종
+══════════════════════════════════════════════ -->
+<section class="content-types-bg section-full">
+  <div class="section-inner">
+    <div class="section-tag">Content Factory</div>
+    <h2>만들 수 있는 콘텐츠,<br>총 <em>450종</em></h2>
+    <p class="section-desc">
+      이미지부터 영상까지. 브랜드에 맞게 자동으로.
+    </p>
+
+    <div class="content-grid">
+      <div class="content-type-card video-card">
+        <div class="video-badge">★ 핵심 모듈</div>
+        <div class="type-tag">Video OS</div>
+        <div class="type-name">브랜디드 영상</div>
+        <div class="type-desc">
+          AI 스크립트 → 자동 편집 → 자막·BGM → 배포까지.<br>
+          숏폼, 브랜드 필름, 제품 소개 영상을 자동으로 만듭니다.<br>
+          영상 제작 경험이 없어도 됩니다.
+        </div>
+        <div class="type-clips">200+ 종</div>
+        <div class="type-clips-label">영상 콘텐츠 유형</div>
+      </div>
+
+      <div class="content-type-card">
+        <div class="type-tag">Image OS</div>
+        <div class="type-name">AI 이미지</div>
+        <div class="type-desc">
+          브랜드 컬러·스타일이 적용된<br>
+          AI 이미지를 배치 생성
+        </div>
+        <div class="type-clips">50+</div>
+        <div class="type-clips-label">이미지 유형</div>
+      </div>
+
+      <div class="content-type-card">
+        <div class="type-tag">Carousel OS</div>
+        <div class="type-name">카드뉴스</div>
+        <div class="type-desc">
+          인스타그램·링크드인 등<br>
+          채널별 카드뉴스 자동 생성
+        </div>
+        <div class="type-clips">80+</div>
+        <div class="type-clips-label">카드뉴스 유형</div>
+      </div>
+
+      <div class="content-type-card">
+        <div class="type-tag">Web OS</div>
+        <div class="type-name">웹 콘텐츠</div>
+        <div class="type-desc">
+          랜딩 페이지, 포트폴리오,<br>
+          브랜드 콘텐츠 허브
+        </div>
+        <div class="type-clips">60+</div>
+        <div class="type-clips-label">웹 유형</div>
+      </div>
+
+      <div class="content-type-card">
+        <div class="type-tag">Content OS</div>
+        <div class="type-name">텍스트 콘텐츠</div>
+        <div class="type-desc">
+          카피라이팅, 뉴스레터,<br>
+          SNS 글·해시태그 자동 생성
+        </div>
+        <div class="type-clips">60+</div>
+        <div class="type-clips-label">텍스트 유형</div>
+      </div>
+    </div>
+
+    <div class="counter-section">
+      <div class="counter-num" id="counter">0<span>종</span></div>
+      <div class="counter-label">수강 후 만들 수 있는 브랜디드 콘텐츠 유형</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     띠배너 4
+══════════════════════════════════════════════ -->
+<div class="banner banner-cream">
+  <p style="color:var(--dark)">내 산업에 바로 적용합니다 — 뷰티·공간·IT 전략 수록</p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     산업별 브랜드 전략
+══════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Industry Strategy</div>
+  <h2>내 업종에 맞는<br><em>브랜드 전략</em>이 있습니다</h2>
+  <p class="section-desc">
+    일반적인 AI 강의가 아닙니다.<br>
+    뷰티, 공간, IT 산업에 특화된 브랜딩 전략을 실전으로 배웁니다.
+  </p>
+
+  <div class="industry-grid">
+    <div class="industry-card fade-up">
+      <span class="industry-icon">💄</span>
+      <div class="industry-name">뷰티·라이프스타일</div>
+      <span class="industry-en">Beauty Industry</span>
+      <div class="industry-points">
+        <div class="industry-point">감성 브랜드 무드보드 구축 전략</div>
+        <div class="industry-point">제품 이미지 AI 자동 보정·스타일링</div>
+        <div class="industry-point">인플루언서 협업용 숏폼 영상 제작</div>
+        <div class="industry-point">시즌별 캠페인 콘텐츠 자동화</div>
+      </div>
+    </div>
+    <div class="industry-card fade-up">
+      <span class="industry-icon">🏡</span>
+      <div class="industry-name">공간·인테리어</div>
+      <span class="industry-en">Space / Interior</span>
+      <div class="industry-points">
+        <div class="industry-point">공간 사진 AI 연출·편집 시스템</div>
+        <div class="industry-point">인테리어 포트폴리오 웹 자동화</div>
+        <div class="industry-point">Before/After 콘텐츠 자동 생성</div>
+        <div class="industry-point">지역 기반 SNS 마케팅 전략</div>
+      </div>
+    </div>
+    <div class="industry-card fade-up">
+      <span class="industry-icon">💻</span>
+      <div class="industry-name">IT·SaaS·스타트업</div>
+      <span class="industry-en">Tech / Startup</span>
+      <div class="industry-points">
+        <div class="industry-point">B2B 콘텐츠 마케팅 자동화</div>
+        <div class="industry-point">제품 데모·튜토리얼 영상 자동 제작</div>
+        <div class="industry-point">LinkedIn 브랜딩 콘텐츠 시스템</div>
+        <div class="industry-point">GTM 캠페인 콘텐츠 배포 전략</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     띠배너 5
+══════════════════════════════════════════════ -->
+<div class="banner">
+  <p>"AI스럽다"는 말 듣기 싫으시죠?</p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     강사 + 450종 퀄리티 전략
+══════════════════════════════════════════════ -->
+<section class="instructor-bg section-full">
+  <div class="section-inner">
+    <div class="section-tag">Instructor</div>
+    <h2>퀄리티를 높이는<br><em>5가지 전략</em></h2>
+    <p class="section-desc">
+      Amazon PM 출신 뭉이님이 직접 개발한,<br>
+      AI 결과물이 "AI스러워 보이지 않게" 만드는 전략입니다.
+    </p>
+
+    <div class="instructor-layout">
+      <div class="instructor-profile">
+        <div class="instructor-photo">🎨</div>
+        <div class="instructor-name">뭉이</div>
+        <div class="instructor-role">AI 브랜디드 콘텐츠 전문가</div>
+        <div class="instructor-career">
+          <div class="career-item">Amazon 출신 PM · 글로벌 브랜딩 경험</div>
+          <div class="career-item">450종 이상의 AI 콘텐츠 시스템 개발</div>
+          <div class="career-item">뷰티·공간·IT 3개 산업 브랜드 전략 전문</div>
+          <div class="career-item">Claude Code 기반 자동화 워크플로 설계</div>
+          <div class="career-item">수강생 1인 → 팀급 결과물 달성 다수 배출</div>
+        </div>
+      </div>
+
+      <div class="strategy-list">
+        <div class="strategy-item fade-up">
+          <div class="strategy-num">01</div>
+          <div>
+            <div class="strategy-title">브랜드 DNA를 먼저 정의한다</div>
+            <div class="strategy-desc">
+              AI에게 명령하기 전에, 브랜드의 색상·톤·문체·금지 표현을 먼저 정의해야 합니다.
+              '스킬'에 저장된 브랜드 DNA가 있으면, AI는 매번 브랜드답게 출력합니다.
+            </div>
+            <span class="strategy-tag">Brand OS 핵심</span>
+          </div>
+        </div>
+        <div class="strategy-item fade-up">
+          <div class="strategy-num">02</div>
+          <div>
+            <div class="strategy-title">레퍼런스 이미지로 방향을 잡는다</div>
+            <div class="strategy-desc">
+              텍스트 프롬프트만으로는 한계가 있습니다.
+              레퍼런스 이미지 + 브랜드 규칙을 결합하면
+              AI 이미지의 퀄리티가 완전히 달라집니다.
+            </div>
+            <span class="strategy-tag">Image OS 핵심</span>
+          </div>
+        </div>
+        <div class="strategy-item fade-up">
+          <div class="strategy-num">03</div>
+          <div>
+            <div class="strategy-title">영상 편집은 구조부터 설계한다</div>
+            <div class="strategy-desc">
+              AI 영상 편집은 "만들어줘"가 아니라 구조 설계에서 시작합니다.
+              인트로·본편·아웃트로 구조를 정의하면 자동화가 가능해집니다.
+            </div>
+            <span class="strategy-tag">Video OS 핵심 ★</span>
+          </div>
+        </div>
+        <div class="strategy-item fade-up">
+          <div class="strategy-num">04</div>
+          <div>
+            <div class="strategy-title">한 번 만든 템플릿을 반복 활용한다</div>
+            <div class="strategy-desc">
+              퀄리티는 매번 처음 만드는 게 아니라, 완성된 템플릿을 반복 사용할 때 일관됩니다.
+              450종의 템플릿은 처음 한 번만 설정하면 됩니다.
+            </div>
+            <span class="strategy-tag">전 OS 공통</span>
+          </div>
+        </div>
+        <div class="strategy-item fade-up">
+          <div class="strategy-num">05</div>
+          <div>
+            <div class="strategy-title">산출물을 A/B 테스트로 개선한다</div>
+            <div class="strategy-desc">
+              어떤 콘텐츠가 더 효과적인지 AI가 제안하고, 에이전트가 자동으로 배포합니다.
+              데이터 기반으로 브랜드 콘텐츠를 계속 개선하는 구조를 배웁니다.
+            </div>
+            <span class="strategy-tag">Content OS 핵심</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     부가혜택
+══════════════════════════════════════════════ -->
+<section>
+  <div class="section-tag">Bonus</div>
+  <h2>수강 시 함께 받는<br><em>부가혜택</em></h2>
+  <p class="section-desc">
+    강의 수강 후에도 계속 쓸 수 있는 실전 자산을 함께 드립니다.
+  </p>
+
+  <div class="bonus-grid">
+    <div class="bonus-card fade-up">
+      <span class="bonus-icon">🎯</span>
+      <div class="bonus-title">스킬 패키지</div>
+      <div class="bonus-items">
+        <span class="bonus-item-tag">Brand OS 스킬 템플릿</span>
+        <span class="bonus-item-tag">이미지 생성 프롬프트 모음</span>
+        <span class="bonus-item-tag">영상 편집 자동화 스킬</span>
+        <span class="bonus-item-tag">콘텐츠 캘린더 에이전트</span>
+      </div>
+    </div>
+    <div class="bonus-card fade-up">
+      <span class="bonus-icon">📐</span>
+      <div class="bonus-title">템플릿 라이브러리</div>
+      <div class="bonus-items">
+        <span class="bonus-item-tag">인스타그램 카드뉴스 80종</span>
+        <span class="bonus-item-tag">숏폼 영상 구조 템플릿</span>
+        <span class="bonus-item-tag">랜딩 페이지 컴포넌트</span>
+        <span class="bonus-item-tag">SNS 카피 프레임워크</span>
+      </div>
+    </div>
+    <div class="bonus-card fade-up">
+      <span class="bonus-icon">🏭</span>
+      <div class="bonus-title">산업별 브랜드 가이드</div>
+      <div class="bonus-items">
+        <span class="bonus-item-tag">뷰티 브랜드 무드보드 팩</span>
+        <span class="bonus-item-tag">공간·인테리어 스타일 가이드</span>
+        <span class="bonus-item-tag">IT·SaaS 콘텐츠 전략서</span>
+        <span class="bonus-item-tag">산업별 AI 프롬프트 세트</span>
+      </div>
+    </div>
+    <div class="bonus-card fade-up">
+      <span class="bonus-icon">📊</span>
+      <div class="bonus-title">성과 측정 대시보드</div>
+      <div class="bonus-items">
+        <span class="bonus-item-tag">콘텐츠 성과 추적 시트</span>
+        <span class="bonus-item-tag">A/B 테스트 프레임워크</span>
+        <span class="bonus-item-tag">채널별 KPI 대시보드</span>
+        <span class="bonus-item-tag">월별 콘텐츠 리포트 자동화</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA
+══════════════════════════════════════════════ -->
+<div class="cta-section" id="cta">
+  <h2>지금 시작하면<br>다음 달부터 <em>공장이 돌아갑니다</em></h2>
+  <p class="cta-desc">
+    한 번 구축한 시스템은 365일 재사용됩니다.<br>
+    브랜디드 콘텐츠 자동화, 지금 시작하세요.
+  </p>
+  <a href="#" class="cta-btn">수강 신청하기 →</a>
+  <p class="cta-meta">총 15시간 · 6개 OS 시스템 · 450종 콘텐츠 템플릿 포함</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FastCampus</div>
+  <div class="footer-meta">365일 돌아가는 AI 브랜디드 콘텐츠 디자인 공장 구축하기 (with Claude Code)</div>
+</footer>
+
+<script>
+  // ── Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── Counter animation
+  const counterEl = document.getElementById('counter');
+  let counted = false;
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        let start = 0;
+        const end = 450;
+        const duration = 2000;
+        const step = (end / duration) * 16;
+        const timer = setInterval(() => {
+          start += step;
+          if (start >= end) {
+            start = end;
+            clearInterval(timer);
+          }
+          counterEl.innerHTML = Math.floor(start) + '<span>종</span>';
+        }, 16);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counterObserver.observe(counterEl);
+
+  // ── Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.borderBottomColor = 'rgba(255,255,255,0.1)';
+    } else {
+      nav.style.borderBottomColor = 'rgba(255,255,255,0.06)';
+    }
+  });
+</script>
+</body>
+</html>
